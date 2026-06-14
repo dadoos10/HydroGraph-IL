@@ -17,9 +17,9 @@ This version implements only the **Talk-to-DB foundation**:
 **Implemented now:**
 - Project scaffolding
 - Kinneret (Sea of Galilee) ingestion: daily raw CSV -> monthly cleaned Parquet + metadata
+- Dead Sea ingestion: raw CSV -> monthly cleaned Parquet + metadata
 
 **Planned next (not yet implemented):**
-- Dead Sea (`salt_sea.csv`) ingestion
 - DuckDB loading and schema
 - Rule-based and LLM text-to-SQL agents
 - SQL validation and execution pipeline
@@ -38,20 +38,20 @@ This version implements only the **Talk-to-DB foundation**:
 | File | Description | Status |
 |------|-------------|--------|
 | `data/raw/kineret.csv` | Kinneret water level (daily raw measurements) | Ingestion implemented |
-| `data/raw/salt_sea.csv` | Dead Sea water level | Planned |
+| `data/raw/salt_sea.csv` | Dead Sea water level | Ingestion implemented |
 | `data/raw/new_isr_rain_stat_web.csv` | Rain by station | Future phase |
 
-Kinneret ingestion aggregates daily readings to **monthly rows using the last reading per calendar month**.
+Kinneret and Dead Sea ingestion aggregate readings to **monthly rows using the last reading per calendar month**.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  rawCSV["data/raw/kineret.csv"]
-  loader["load_kinneret.py"]
+  rawCSV["data/raw/*.csv"]
+  loader["ingestion loaders"]
   cleaned["monthly table"]
-  parquet["data/processed/kinneret.parquet"]
-  meta["data/metadata/kinneret.json"]
+  parquet["data/processed/*.parquet"]
+  meta["data/metadata/*.json"]
   rawCSV --> loader --> cleaned --> parquet
   cleaned --> meta
 ```
@@ -91,15 +91,24 @@ Process Kinneret data from the project root:
 python -m ingestion.load_kinneret
 ```
 
+Process Dead Sea data from the project root:
+
+```bash
+python -m ingestion.load_salt_sea
+```
+
 Or via CLI:
 
 ```bash
 hydrorag ingest-kinneret
+hydrorag ingest-salt-sea
 ```
 
 Outputs:
 - `data/processed/kinneret.parquet`
 - `data/metadata/kinneret.json`
+- `data/processed/salt_sea.parquet`
+- `data/metadata/salt_sea.json`
 
 ## Run tests
 

@@ -1,0 +1,19 @@
+{
+  "dataset": "salt_sea",
+  "source_file": "C:\\Users\\DavidCohen\\PycharmProjects\\blog projects\\Hydro-IL\\data\\raw\\salt_sea.csv",
+  "aggregation_method": "last_reading_per_month",
+  "raw_row_count": 689,
+  "monthly_row_count": 547,
+  "dropped_row_count": 0,
+  "date_range": {
+    "start": "1976-10-01",
+    "end": "2026-05-01"
+  },
+  "columns": [
+    "year",
+    "month",
+    "month_start",
+    "salt_sea_level"
+  ],
+  "generated_at": "2026-06-14T12:15:19.788093+00:00"
+}

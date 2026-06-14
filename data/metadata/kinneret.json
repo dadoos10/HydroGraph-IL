@@ -1,0 +1,19 @@
+{
+  "dataset": "kinneret",
+  "source_file": "C:\\Users\\DavidCohen\\PycharmProjects\\blog projects\\Hydro-IL\\data\\raw\\kineret.csv",
+  "aggregation_method": "last_reading_per_month",
+  "raw_row_count": 11253,
+  "monthly_row_count": 717,
+  "dropped_row_count": 0,
+  "date_range": {
+    "start": "1966-09-01",
+    "end": "2026-06-01"
+  },
+  "columns": [
+    "year",
+    "month",
+    "month_start",
+    "kinneret_level"
+  ],
+  "generated_at": "2026-06-14T12:05:43.531895+00:00"
+}
